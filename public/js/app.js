@@ -61,7 +61,7 @@ const S = {
   hover: null, hover3d: null, sel: null, clip: null,
   showOuter: true, walk: false, pvTarget: "base", sv: prefs.sv === "3d" ? "3d" : "2d",
   onion: false, playing: true, playTag: -1, tileStamp: false, tilePick: 1, isolate: null, lineLock: false,
-  perfect: prefs.perfect !== false, dither: "off", tile: false, ref: null,
+  perfect: prefs.perfectOn === true, dither: "off", tile: false, ref: null, // pixel perfect is off by default (new pref key, so everyone starts off)
   ink: "simple", pressure: false, pSize: 0, brush: null,
 };
 // dither patterns: which pixels a brush may paint
@@ -3346,7 +3346,7 @@ function persistPrefs() { clearTimeout(prefsTimer); prefsTimer = setTimeout(save
 addEventListener("pagehide", () => { if (prefsTimer) savePrefsNow(); });
 function savePrefsNow() {
   prefsTimer = null;
-  store.savePrefs({ primary: S.primary, secondary: S.secondary, palette: S.palette, grid: S.grid, sv: S.sv, myColours: PALETTES["My colours"], customPalettes, perfect: S.perfect, touchFocus: prefs.touchFocus, recent });
+  store.savePrefs({ primary: S.primary, secondary: S.secondary, palette: S.palette, grid: S.grid, sv: S.sv, myColours: PALETTES["My colours"], customPalettes, perfectOn: S.perfect, touchFocus: prefs.touchFocus, recent });
 }
 
 // ---------------------------------------------------------------- wiring
